@@ -20,13 +20,16 @@ namespace WpfApp3
     /// </summary>
     public partial class MainWindow : Window
     {
+        private readonly IServiceProvider _db;
 
         private double firstOperand = 0;
         private string? pendingOperator = null;
 
-        public MainWindow()
+        public MainWindow(IServiceProvider db)
         {
             InitializeComponent();
+            _db = db;
+
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
@@ -91,6 +94,29 @@ namespace WpfApp3
                     break;
             }
 
+            using (var scope = _db.CreateScope())
+            {
+                var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+
+                var entry = new ExpressionHistory
+                {
+                    Expression = Convert.ToString(firstOperand) + pendingOperator + DisplayTextBox.Text,
+                    Result = Convert.ToString(result),
+                    CreatedAt = DateTime.Now
+                };
+                dbContext.Expressions.Add(entry);
+                dbContext.SaveChanges();
+            }
+            using (var scope = _db.CreateScope())
+            {
+                var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+                var expressions = dbContext.Expressions.ToList();
+
+                MyExpressions.ItemsSource = expressions;
+            }
+
 
             DisplayTextBox.Text = Convert.ToString(result);
 
@@ -105,6 +131,25 @@ namespace WpfApp3
             DisplayTextBox.Text = "";
         }
 
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            var selectedItem = MyExpressions.SelectedItem;
 
+            using (var scope = _db.CreateScope())
+            {
+                var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+                var id = (int)selectedItem.GetType().GetProperty("Id")?.GetValue(selectedItem);
+
+                var expression = dbContext.Expressions.FirstOrDefault(u => u.Id == id);
+
+                if (expression != null)
+                {
+                    dbContext.Expressions.Remove(expression);
+                    dbContext.SaveChanges();
+                }
+            }
+
+        }
     }
 }

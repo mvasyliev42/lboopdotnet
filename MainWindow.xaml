@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp3"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="750" Width="800">
     <Grid>
         <TextBox x:Name="DisplayTextBox" HorizontalAlignment="Center" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="396" Height="53" Margin="0,181,0,0"/>
         <Button Content="1" HorizontalAlignment="Left" Margin="202,106,0,0" VerticalAlignment="Top" Width="27" Height="32" Click="Button_Click"/>
@@ -24,6 +24,8 @@
         <Button Content="/" HorizontalAlignment="Left" Margin="598,269,0,0" VerticalAlignment="Top" Height="50" Width="150" Click="Button_Division"/>
         <Button Content="=" HorizontalAlignment="Left" Margin="52,264,0,0" VerticalAlignment="Top" Height="50" Width="326" Click="Button_Click_3"/>
         <Button Content="C" HorizontalAlignment="Left" Margin="422,341,0,0" VerticalAlignment="Top" Height="50" Width="326" Click="Button_Click_4"/>
+        <DataGrid SelectionMode="Single" Margin="52,418,52,98" x:Name="MyExpressions" AutoGenerateColumns="True" IsReadOnly="True"/>
+        <Button Content="Видалити" HorizontalAlignment="Center" Margin="0,640,0,0" VerticalAlignment="Top" Height="46" Width="696" Click="Button_Click_1"/>
 
 
     </Grid>
